@@ -12,6 +12,7 @@ class UnitTestData:
 unittest_data = [
     UnitTestData(prices=[7, 1, 5, 3, 6, 4], expected=7),
     UnitTestData(prices=[1, 2, 3, 4, 5], expected=4),
+    UnitTestData(prices=[7, 6, 4, 3, 1], expected=0),
 ]
 
 
