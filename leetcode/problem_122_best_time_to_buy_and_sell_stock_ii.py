@@ -31,48 +31,12 @@ Constraints:
 
 class Solution:
     def maxProfit(self, prices: list[int]) -> int:
+        profit = 0
 
-        prices_count = len(prices)
-        if prices_count <= 1:
-            return 0
-        elif prices_count == 2:
-            return max(0, prices[1] - prices[0])
+        # Every upward step can be taken as a separate transaction.
+        # Adding all positive day-to-day gains equals the optimal total profit.
+        for i in range(1, len(prices)):
+            if prices[i] > prices[i - 1]:
+                profit += prices[i] - prices[i - 1]
 
-        max_profit_buy_index = 0
-        max_profit_sell_index = 1
-        max_profit = max(0, prices[max_profit_sell_index] - prices[max_profit_buy_index])
-
-        buy_index = max_profit_buy_index
-        sell_index = max_profit_sell_index
-
-        for tmp_index in range(1, prices_count):
-            if prices[tmp_index] < prices[buy_index]:
-                if max_profit < prices[sell_index] - prices[buy_index]:
-                    max_profit_buy_index = buy_index
-                    max_profit_sell_index = sell_index
-                    max_profit = prices[max_profit_sell_index] - prices[max_profit_buy_index]
-
-                buy_index = tmp_index
-                sell_index = tmp_index
-                continue
-
-            if prices[tmp_index] > prices[sell_index]:
-                sell_index = tmp_index
-                continue
-
-        if max_profit < prices[sell_index] - prices[buy_index]:
-            max_profit_buy_index = buy_index
-            max_profit_sell_index = sell_index
-            max_profit = prices[max_profit_sell_index] - prices[max_profit_buy_index]
-
-        print(
-            "sell_index={}, sell={}, buy_index={}, buy={}, profit={}".format(
-                max_profit_sell_index,
-                prices[max_profit_sell_index],
-                max_profit_buy_index,
-                prices[max_profit_buy_index],
-                prices[max_profit_sell_index] - prices[max_profit_buy_index],
-            )
-        )
-
-        return max_profit
+        return profit
