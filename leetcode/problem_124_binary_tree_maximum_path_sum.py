@@ -42,4 +42,15 @@ from common_data_structure.binary_tree_node import TreeNode
 
 class Solution:
     def maxPathSum(self, root: TreeNode | None) -> int:
-        return 0
+        self.ans = float("-inf")
+
+        def dfs(node):
+            if not node:
+                return 0
+            left = max(dfs(node.left), 0)
+            right = max(dfs(node.right), 0)
+            self.ans = max(self.ans, node.val + left + right)
+            return node.val + max(left, right)
+
+        dfs(root)
+        return self.ans
