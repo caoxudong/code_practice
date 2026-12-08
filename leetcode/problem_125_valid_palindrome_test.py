@@ -16,7 +16,7 @@ unittest_data: list[UnitTestData] = [
 
 
 class TestSolution(unittest.TestCase):
-    def test_isPalindrome(self):
+    def test_leetcode_125_isPalindrome(self):
         for data in unittest_data:
             with self.subTest(s=data.s):
                 solution = problem.Solution()
