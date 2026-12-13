@@ -54,4 +54,14 @@ from common_data_structure.binary_tree_node import TreeNode
 
 class Solution:
     def sumNumbers(self, root: TreeNode | None) -> int:
-        return 0
+        retval = 0
+        stack: list[tuple[TreeNode, int]] = [(root, root.val)] if root else []
+        while len(stack) > 0:
+            node, num = stack.pop()
+            if node.left is None and node.right is None:
+                retval += num
+            if node.right is not None:
+                stack.append((node.right, num * 10 + node.right.val))
+            if node.left is not None:
+                stack.append((node.left, num * 10 + node.left.val))
+        return retval

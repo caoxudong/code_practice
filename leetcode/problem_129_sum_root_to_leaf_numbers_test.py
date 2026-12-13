@@ -20,10 +20,10 @@ unittest_data: list[UnitTestData] = [
             problem.TreeNode(2, problem.TreeNode(3), problem.TreeNode(4)),
             problem.TreeNode(5, problem.TreeNode(6), problem.TreeNode(7)),
         ),
-        expected=522,
+        expected=560,
     ),
     UnitTestData(root=problem.TreeNode(0, problem.TreeNode(1), problem.TreeNode(2)), expected=3),
-    UnitTestData(root=problem.TreeNode(1, problem.TreeNode(0), problem.TreeNode(0)), expected=10),
+    UnitTestData(root=problem.TreeNode(1, problem.TreeNode(0), problem.TreeNode(0)), expected=20),
 ]
 
 
