@@ -32,9 +32,51 @@ Constraints:
 """
 
 
+from collections import deque
+
+
 class Solution:
     def solve(self, board: list[list[str]]) -> None:
         """
         Do not return anything, modify board in-place instead.
         """
-        return None
+        m = len(board)
+        n = len(board[0])
+
+        dir = [[0,1],[0,-1],[1,0],[-1,0]]
+
+        def bfs(row,col):
+
+            queue = deque([[row,col]])
+            board[row][col]="#"
+
+            while queue:
+
+                r,c = queue.popleft()
+                for dr,dc in dir:
+
+                    nr,nc = r+dr,c+dc
+
+                    if 0<=nr<m and 0<=nc<n and board[nr][nc]=="O":
+                        board[nr][nc]="#"
+                        queue.append([nr,nc])
+
+        for i in range(m):
+            for j in range(n):
+
+                if i==0 or j==0 or i==m-1 or j==n-1:
+
+                    if board[i][j]=="O":
+
+                        bfs(i,j)
+
+        for i in range(m):
+            for j in range(n):
+
+                if board[i][j]=="O":
+
+                    board[i][j]="X"
+
+                elif board[i][j]=="#":
+
+                    board[i][j]="O"
