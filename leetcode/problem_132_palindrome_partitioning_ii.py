@@ -28,21 +28,20 @@ Constraints:
 
 class Solution:
     def minCut(self, s: str) -> int:
-        def is_palindrome(sub):
-            return sub == sub[::-1]
+        n = len(s)
+        is_pal = [[False] * n for _ in range(n)]
+        for end in range(n):
+            for start in range(end + 1):
+                if s[start] == s[end] and (end - start <= 2 or is_pal[start + 1][end - 1]):
+                    is_pal[start][end] = True
 
-        def backtrack(start, path):
-            if start == len(s):
-                result.append(path[:])
-                return
-            for end in range(start + 1, len(s) + 1):
-                if is_palindrome(s[start:end]):
-                    backtrack(end, path + [s[start:end]])
-
-        result = []
-        backtrack(0, [])
-
-        min_cut = float("inf")
-        for partition in result:
-            min_cut = min(min_cut, len(partition) - 1)
-        return min_cut
+        dp = [0] * n
+        for i in range(n):
+            if is_pal[0][i]:
+                dp[i] = 0
+            else:
+                dp[i] = i
+                for j in range(i):
+                    if is_pal[j + 1][i]:
+                        dp[i] = min(dp[i], dp[j] + 1)
+        return dp[n - 1]

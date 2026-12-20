@@ -12,6 +12,7 @@ unittest_data: list[UnitTestData] = [
     UnitTestData("aab", 1),
     UnitTestData("a", 0),
     UnitTestData("ab", 1),
+    UnitTestData("ababababababababababababcbabababababababababababa", 0),
 ]
 
 
