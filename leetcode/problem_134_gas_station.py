@@ -42,4 +42,15 @@ Constraints:
 
 class Solution:
     def canCompleteCircuit(self, gas: list[int], cost: list[int]) -> int:
-        return 0
+        left_gas = 0
+        start_index = 0
+        for i in range(len(gas)):
+            tank = gas[i] + left_gas
+            cost_to_next = cost[i]
+            left_gas = tank - cost_to_next
+            if left_gas < 0:
+                left_gas = 0
+                start_index = i + 1
+                continue
+
+        return start_index if sum(gas) >= sum(cost) else -1

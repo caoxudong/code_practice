@@ -21,6 +21,6 @@ class TestSolution(unittest.TestCase):
         for data in unittest_data:
             with self.subTest(data=data):
                 node = graph.Node.from_adj_list(data.adj_list)
-                result = problem.cloneGraph(node)
+                result = problem.Solution().cloneGraph(node)
                 expected = graph.Node.from_adj_list(data.expected)
                 graph.assertGraphNodeEqual(result, expected)
